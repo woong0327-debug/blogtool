@@ -1,6 +1,6 @@
-import { ImageResponse } from '@vercel/og';
+const { ImageResponse } = require('@vercel/og');
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   try {
     const protocol = req.headers['x-forwarded-proto'] || 'https';
     const host = req.headers.host || 'localhost';
@@ -68,4 +68,4 @@ export default async function handler(req, res) {
   } catch (error) {
     return res.status(500).json({ error: error.message });
   }
-}
+};
